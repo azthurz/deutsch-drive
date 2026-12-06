@@ -306,3 +306,39 @@ details.card[open] > summary { margin-bottom: .75rem; }
   .match .opt { font-size: .9rem; padding: .7rem .5rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- Wurstl the companion ---------- */
+.wurstl { display: block; overflow: visible; }
+.wurstl .tail { transform-origin: 30px 52px; animation: wag .5s ease-in-out infinite alternate; }
+.wurstl.mood-sad .tail { animation: none; transform: rotate(40deg); }
+.wurstl.mood-think .tail { animation-duration: 1.4s; }
+.wurstl .head { transform-origin: 120px 50px; animation: bob 3s ease-in-out infinite; }
+.wurstl.mood-sad .head { animation: none; transform: rotate(8deg); }
+@keyframes wag { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@keyframes bob { 50% { transform: rotate(-4deg); } }
+.buddy-card { display: flex; gap: 1.25rem; align-items: center; }
+.buddy-home { width: 150px; flex-shrink: 0; }
+.buddy-talk { flex: 1; display: grid; gap: .6rem; }
+.bubble-say { position: relative; background: #fff8db; border: 2px solid #f3e3a1; border-radius: 16px; padding: .6rem .9rem; font-weight: 700; }
+.saying { border-left: 4px solid var(--gold); padding-left: .75rem; }
+.saying-de { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; font-size: 1.1rem; }
+.buddy-mini { width: 70px; flex-shrink: 0; }
+.buddy-say { font-size: .82rem; font-weight: 800; opacity: .8; }
+.foot-inner .fb { flex: 1; }
+.finish-buddy { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.wurstl.big { width: 200px; }
+.say-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+.say { margin: 0; display: grid; gap: .3rem; align-content: start; }
+.say-de { font-size: 1.1rem; }
+.facts { margin: 0; padding-left: 1.2rem; } .facts li { margin: .45rem 0; }
+#toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: .45rem .9rem; border-radius: 99px; font-weight: 800; font-size: .85rem; opacity: 0; pointer-events: none; transition: .25s; z-index: 60; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+body[data-route="lesson"] #toast { bottom: 9rem; }
+@media (max-width: 760px) {
+  .nav a { padding: .3rem .25rem; font-size: .64rem; }
+  .buddy-card { flex-direction: column; align-items: stretch; }
+  .buddy-home { width: 120px; align-self: center; }
+  .buddy-mini { width: 48px; }
+  .foot-inner { gap: .6rem; }
+  .fb-title { font-size: 1.05rem; }
+}

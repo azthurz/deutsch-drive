@@ -8,11 +8,14 @@
 window.DATA = {
   months: [
     { n: 1, title: "Foundations", goal: "Greet people, introduce yourself, count, name things in the office." },
-    { n: 2, title: "Daily life at work", goal: "Order food, describe your routine, schedule meetings." },
-    { n: 3, title: "Cars & sourcing", goal: "Talk about vehicles, suppliers, quotes, and prices." },
-    { n: 4, title: "Communication", goal: "Phone calls, emails, giving your opinion in meetings, travel." },
-    { n: 5, title: "Beginner-intermediate", goal: "Talk about the past, small talk, projects and plans." }
+    { n: 2, title: "Daily life & food", goal: "Order coffee and Wurst, describe your routine, schedule meetings." },
+    { n: 3, title: "Cars, components & sourcing", goal: "Vehicle parts, exterior & interior components, suppliers, quotes, prices." },
+    { n: 4, title: "Life outside work", goal: "Talk about yourself, your weekend, hobbies, shopping and errands." },
+    { n: 5, title: "Communication & market intelligence", goal: "Phone and email, opinions in meetings, travel, market and cost analysis." },
+    { n: 6, title: "Ready for the team", goal: "Past tense, du with colleagues, feelings, projects and plans." }
   ],
+  // learning-path order (units are grouped by month in this order)
+  order: ["u1", "u2", "u3", "u4", "u5", "food", "u6", "u7", "u8", "parts", "u9", "u10", "life", "free", "town", "u15", "u11", "u12", "u13", "market", "u14", "du", "feel", "u16"],
 
   units: [
     {
@@ -87,7 +90,8 @@ window.DATA = {
         ["Ich bin neu im Team.", "I am new on the team."],
         ["Freut mich, Sie kennenzulernen.", "Nice to meet you. (formal)"],
         ["Ich lerne Deutsch.", "I am learning German."],
-        ["Das ist mein Kollege.", "This is my colleague."]
+        ["Das ist mein Kollege.", "This is my colleague."],
+        ["Mein Teamleiter heißt Craig.", "My team lead's name is Craig."]
       ]
     },
     {
@@ -132,6 +136,7 @@ window.DATA = {
         ["das Dokument", "the document"],
         ["die Besprechung", "the meeting"],
         ["der Raum", "the room"],
+        ["der Teamleiter", "the team lead"],
         ["der Chef", "the boss (male)"],
         ["die Chefin", "the boss (female)"],
         ["die Firma", "the company"],
@@ -362,7 +367,7 @@ window.DATA = {
       ]
     },
     {
-      id: "u11", month: 4, icon: "📞", title: "Telefon & E-Mail", en: "Phone calls & emails",
+      id: "u11", month: 5, icon: "📞", title: "Telefon & E-Mail", en: "Phone calls & emails",
       tip: `<p><b>On the phone</b> Germans answer with their last name: <i>"Schmidt."</i> or <i>"Firma Kessler, Wagner am Apparat."</i> Say goodbye with <b>Auf Wiederhören</b> ("until we hear again").</p>
             <p><b>Email formulas:</b><br>Formal start: <i>Sehr geehrte Frau Weber, / Sehr geehrter Herr Wagner,</i><br>Friendly start: <i>Hallo Frau Weber,</i><br>Endings: <i>Mit freundlichen Grüßen</i> (formal), <i>Viele Grüße</i> (friendly).</p>`,
       vocab: [
@@ -394,7 +399,7 @@ window.DATA = {
       ]
     },
     {
-      id: "u12", month: 4, icon: "💬", title: "Im Meeting", en: "Meetings & opinions",
+      id: "u12", month: 5, icon: "💬", title: "Im Meeting", en: "Meetings & opinions",
       tip: `<p><b>dass / weil kick the verb to the end:</b></p>
             <p><i>Der Preis ist zu hoch.</i> → <i>Ich glaube, dass der Preis zu hoch <b>ist</b>.</i></p>
             <p><i>Wir brauchen mehr Zeit, weil der Lieferant ein Problem <b>hat</b>.</i></p>
@@ -429,7 +434,7 @@ window.DATA = {
       ]
     },
     {
-      id: "u13", month: 4, icon: "✈️", title: "Reise nach Stuttgart", en: "Business travel",
+      id: "u13", month: 5, icon: "✈️", title: "Reise nach Stuttgart", en: "Business travel",
       tip: `<p><b>Going places:</b> <i>nach</i> + city/country (<i>nach Stuttgart</i>), <i>zum / zur</i> + place (<i>zum Bahnhof, zur Arbeit</i>), <i>in</i> + building (<i>ins Hotel</i>).</p>
             <p>Mercedes-Benz headquarters is in <b>Stuttgart</b>. Big plants nearby: <b>Sindelfingen</b> and <b>Untertürkheim</b>. The region speaks <i>Schwäbisch</i> (Swabian), where "tschüss" can sound like <i>"Ade!"</i></p>`,
       vocab: [
@@ -462,7 +467,7 @@ window.DATA = {
       ]
     },
     {
-      id: "u14", month: 5, icon: "⏪", title: "Was ist passiert?", en: "Talking about the past (Perfekt)",
+      id: "u14", month: 6, icon: "⏪", title: "Was ist passiert?", en: "Talking about the past (Perfekt)",
       tip: `<p><b>Spoken past tense = haben/sein + past participle at the END.</b></p>
             <p><i>Ich <b>habe</b> die E-Mail <b>geschickt</b>.</i> (I sent the email.)</p>
             <p>Regular: <b>ge- + stem + -t</b> (machen → <i>gemacht</i>). Irregular: <b>ge- + … + -en</b> (sprechen → <i>gesprochen</i>).</p>
@@ -499,7 +504,7 @@ window.DATA = {
       ]
     },
     {
-      id: "u15", month: 5, icon: "🌤️", title: "Small Talk", en: "Small talk & culture",
+      id: "u15", month: 4, icon: "🌤️", title: "Small Talk", en: "Small talk & culture",
       tip: `<p><b>gern</b> = "like to do": <i>Ich koche <b>gern</b>.</i> (I like to cook.) <i>Ich koche <b>nicht gern</b>.</i> (I don't like to cook.)</p>
             <p><b>Feierabend</b> means the end of the workday. <i>Schönen Feierabend!</i> is how you say goodbye to colleagues in the evening.</p>
             <p>Safe small-talk topics: weather, weekend, travel, food, sports. German colleagues usually keep salary and politics private.</p>`,
@@ -533,7 +538,7 @@ window.DATA = {
       ]
     },
     {
-      id: "u16", month: 5, icon: "🎯", title: "Projekte & Pläne", en: "Projects, plans & modal verbs",
+      id: "u16", month: 6, icon: "🎯", title: "Projekte & Pläne", en: "Projects, plans & modal verbs",
       tip: `<p><b>Modal verbs</b> + infinitive at the end:</p>
             <table class="gt"><tr><td>können</td><td>can</td><td>ich kann</td></tr>
             <tr><td>müssen</td><td>must / have to</td><td>ich muss</td></tr>
@@ -568,6 +573,296 @@ window.DATA = {
         ["Wir wollen die Qualität verbessern.", "We want to improve the quality."],
         ["Ich soll den Zeitplan prüfen.", "I am supposed to check the schedule."],
         ["Darf ich eine Frage stellen?", "May I ask a question?"]
+      ]
+    },
+    {
+      id: "food", month: 2, icon: "🌭", title: "Wurst, Brezel & Bier", en: "German food culture",
+      tip: `<p>Germany has <b>over 1,500 kinds of sausage</b>, and Germans have the idioms to prove it: <i>Das ist mir Wurst!</i> (literally "That's sausage to me") means <b>"I don't care."</b> More in the 🌭 <b>Fun</b> section.</p>
+            <p><b>Stuttgart specialties:</b> <i>Brezeln</i> (pretzels), <i>Spätzle</i> (egg noodles), <i>Maultaschen</i> (filled pasta). Both are plural: <i>die Spätzle, die Maultaschen</i>.</p>
+            <p><b>Kaffee und Kuchen</b> (coffee and cake) around 3 PM is a real tradition, especially on weekends.</p>
+            <p><b>Diminutive -chen</b> makes things small and cute, and is always <b>das</b>: <i>die Wurst → das Würstchen</i> (little sausage), <i>das Brot → das Brötchen</i>.</p>`,
+      vocab: [
+        ["die Wurst", "the sausage"],
+        ["das Würstchen", "the little sausage / hot dog"],
+        ["die Bratwurst", "the grilled sausage (bratwurst)"],
+        ["die Currywurst", "the curry sausage"],
+        ["die Brezel", "the pretzel"],
+        ["der Senf", "the mustard"],
+        ["das Sauerkraut", "the sauerkraut"],
+        ["die Spätzle", "Swabian egg noodles"],
+        ["die Maultaschen", "Swabian filled pasta"],
+        ["das Schnitzel", "the schnitzel"],
+        ["der Kuchen", "the cake"],
+        ["das Bier", "the beer"],
+        ["das Radler", "beer mixed with lemonade"],
+        ["der Biergarten", "the beer garden"],
+        ["Hunger haben", "to be hungry"],
+        ["satt", "full (after eating)"],
+        ["das Lieblingsessen", "the favorite food"],
+        ["Guten Appetit!", "Enjoy your meal!"]
+      ],
+      sentences: [
+        ["Ich hätte gern eine Bratwurst mit Senf.", "I'd like a bratwurst with mustard."],
+        ["Was ist dein Lieblingsessen?", "What is your favorite food? (du)"],
+        ["Mein Lieblingsessen ist Currywurst.", "My favorite food is currywurst."],
+        ["Ich habe Hunger!", "I'm hungry!"],
+        ["Danke, ich bin satt.", "Thanks, I'm full."],
+        ["Eine Brezel und einen Kaffee, bitte.", "A pretzel and a coffee, please."],
+        ["Spätzle sind typisch schwäbisch.", "Spätzle are typically Swabian."],
+        ["Um drei Uhr gibt es Kaffee und Kuchen.", "At three o'clock there's coffee and cake."],
+        ["Gehen wir heute in den Biergarten?", "Shall we go to the beer garden today?"]
+      ]
+    },
+    {
+      id: "parts", month: 3, icon: "🔧", title: "Außen & Innen", en: "Exterior & interior components",
+      tip: `<p><b>Your commodity vocabulary.</b> Car parts are mostly compound nouns, and the <i>last</i> part sets the gender: <i>außen + <b>der</b> Spiegel = <b>der</b> Außenspiegel</i> (side mirror).</p>
+            <p><b>Made of…</b> = <b>aus</b> + material: <i>aus Kunststoff</i> (plastic), <i>aus Stahl</i> (steel), <i>aus Aluminium</i>.</p>
+            <p><b>Internal vs. external</b> can mean two things in sourcing: <i>Eigenfertigung</i> (made in-house) vs. <i>Zukaufteile</i> (bought from suppliers), or <i>Innenraum</i> (interior) vs. <i>Außenteile</i> (exterior parts). This unit covers both.</p>`,
+      vocab: [
+        ["die Komponente", "the component"],
+        ["außen", "outside / exterior"],
+        ["innen", "inside / interior"],
+        ["das Zukaufteil", "the purchased part (from a supplier)"],
+        ["die Eigenfertigung", "in-house production"],
+        ["der Stoßfänger", "the bumper"],
+        ["der Scheinwerfer", "the headlight"],
+        ["die Rückleuchte", "the tail light"],
+        ["der Außenspiegel", "the side mirror"],
+        ["der Kühlergrill", "the radiator grille"],
+        ["die Windschutzscheibe", "the windshield"],
+        ["die Dachreling", "the roof rail"],
+        ["der Innenraum", "the interior (cabin)"],
+        ["das Armaturenbrett", "the dashboard"],
+        ["die Mittelkonsole", "the center console"],
+        ["die Verkleidung", "the trim panel / cover"],
+        ["der Kunststoff", "the plastic"],
+        ["der Stahl", "the steel"],
+        ["leicht", "light (weight) / easy"],
+        ["schwer", "heavy / difficult"]
+      ],
+      sentences: [
+        ["Ich bin für externe Komponenten zuständig.", "I am responsible for external components."],
+        ["Der Stoßfänger ist aus Kunststoff.", "The bumper is made of plastic."],
+        ["Die Scheinwerfer kommen aus Deutschland.", "The headlights come from Germany."],
+        ["Wir brauchen einen neuen Lieferanten für die Außenspiegel.", "We need a new supplier for the side mirrors."],
+        ["Die Mittelkonsole hat ein Qualitätsproblem.", "The center console has a quality problem."],
+        ["Aluminium ist leichter als Stahl.", "Aluminum is lighter than steel."],
+        ["Wie viele Komponenten kaufen wir extern?", "How many components do we buy externally?"],
+        ["Das neue Modell hat einen größeren Kühlergrill.", "The new model has a bigger grille."]
+      ]
+    },
+    {
+      id: "life", month: 4, icon: "🏡", title: "Über mich", en: "About me: family, home & pets",
+      tip: `<p><b>my / your:</b> <i>mein</i> (der/das words) and <i>meine</i> (die words and plural): <i>mein Bruder, meine Schwester, meine Eltern</i>. Informal "your" works the same way: <i>dein / deine</i>.</p>
+            <p><b>Age uses "sein", not "haben":</b> <i>Ich <b>bin</b> 28 Jahre alt.</i></p>
+            <p><b>haben + accusative:</b> <i>Ich habe <b>einen</b> Hund / <b>eine</b> Katze / <b>ein</b> Haus.</i></p>`,
+      vocab: [
+        ["die Wohnung", "the apartment"],
+        ["das Haus", "the house"],
+        ["der Hund", "the dog"],
+        ["die Katze", "the cat"],
+        ["die Eltern", "the parents"],
+        ["die Mutter", "the mother"],
+        ["der Vater", "the father"],
+        ["der Bruder", "the brother"],
+        ["die Schwester", "the sister"],
+        ["verheiratet", "married"],
+        ["ledig", "single"],
+        ["alt", "old"],
+        ["jung", "young"],
+        ["der Geburtstag", "the birthday"],
+        ["die Stadt", "the city / town"],
+        ["der Nachbar", "the neighbor"],
+        ["umziehen", "to move (to a new home)"],
+        ["vermissen", "to miss (someone)"]
+      ],
+      sentences: [
+        ["Ich wohne in einer Wohnung.", "I live in an apartment."],
+        ["Ich habe einen Hund. Er heißt Max.", "I have a dog. His name is Max."],
+        ["Meine Eltern wohnen in Alabama.", "My parents live in Alabama."],
+        ["Ich habe einen Bruder und eine Schwester.", "I have a brother and a sister."],
+        ["Wann hast du Geburtstag?", "When is your birthday? (du)"],
+        ["Ich vermisse meine Familie.", "I miss my family."],
+        ["Die Stadt ist klein, aber schön.", "The town is small but nice."],
+        ["Mein Nachbar ist sehr nett.", "My neighbor is very nice."]
+      ]
+    },
+    {
+      id: "free", month: 4, icon: "⚽", title: "Freizeit", en: "Weekend, hobbies & fun",
+      tip: `<p><b>gehen + activity:</b> <i>Ich gehe schwimmen / wandern / einkaufen.</i> (I'm going swimming / hiking / shopping.)</p>
+            <p><b>Lust haben</b> = to feel like it: <i>Hast du Lust?</i> (Are you up for it?) <i>Ich habe keine Lust.</i> (I don't feel like it.)</p>
+            <p><b>Spaß machen</b> = to be fun: <i>Das macht Spaß!</i> (That's fun!)</p>
+            <p>Near Stuttgart: hiking on the <i>Schwäbische Alb</i>, the <i>Cannstatter Wasen</i> beer festival (Germany's second-biggest after Oktoberfest), and the Mercedes-Benz Museum.</p>`,
+      vocab: [
+        ["Sport machen", "to work out / do sports"],
+        ["joggen", "to jog"],
+        ["wandern", "to hike"],
+        ["schwimmen", "to swim"],
+        ["das Fitnessstudio", "the gym"],
+        ["Fußball schauen", "to watch soccer"],
+        ["ins Kino gehen", "to go to the movies"],
+        ["Musik hören", "to listen to music"],
+        ["lesen", "to read"],
+        ["reisen", "to travel"],
+        ["Freunde treffen", "to meet friends"],
+        ["Lust haben", "to feel like (doing something)"],
+        ["Spaß machen", "to be fun"],
+        ["entspannen", "to relax"],
+        ["zu Hause", "at home"],
+        ["der Ausflug", "the day trip / outing"]
+      ],
+      sentences: [
+        ["Was machst du am Wochenende?", "What are you doing on the weekend? (du)"],
+        ["Ich gehe am Samstag wandern.", "I'm going hiking on Saturday."],
+        ["Hast du Lust, ins Kino zu gehen?", "Do you feel like going to the movies?"],
+        ["Ich gehe dreimal pro Woche ins Fitnessstudio.", "I go to the gym three times a week."],
+        ["Am Sonntag entspanne ich zu Hause.", "On Sunday I relax at home."],
+        ["Fußball macht mir Spaß.", "Soccer is fun for me."],
+        ["Ich reise sehr gern.", "I really like to travel."],
+        ["Wir machen einen Ausflug nach Heidelberg.", "We're taking a day trip to Heidelberg."]
+      ]
+    },
+    {
+      id: "town", month: 4, icon: "🛒", title: "In der Stadt", en: "Shopping & errands",
+      tip: `<p><b>Careful!</b> <i>einkaufen</i> means to go shopping (groceries). <i>der Einkauf</i> is your purchasing department, but it can also mean "the shopping". Context tells you which.</p>
+            <p><b>Sundays are quiet:</b> almost all shops are <i>geschlossen</i> (closed). Do your shopping on Saturday!</p>
+            <p><b>Pfand:</b> most bottles and cans have a deposit (8–25 cents). Return them to the machine at the supermarket to get it back.</p>
+            <p>Bring your own bag. Plastic bags (<i>Tüten</i>) cost extra.</p>`,
+      vocab: [
+        ["einkaufen", "to shop (for groceries)"],
+        ["der Supermarkt", "the supermarket"],
+        ["die Bäckerei", "the bakery"],
+        ["die Apotheke", "the pharmacy"],
+        ["die Bank", "the bank"],
+        ["das Geld", "the money"],
+        ["bar zahlen", "to pay in cash"],
+        ["mit Karte zahlen", "to pay by card"],
+        ["die Tüte", "the (shopping) bag"],
+        ["geöffnet", "open"],
+        ["geschlossen", "closed"],
+        ["das Pfand", "the bottle deposit"],
+        ["Wie viel kostet das?", "How much does that cost?"],
+        ["Ich suche…", "I'm looking for…"],
+        ["die Haltestelle", "the (bus/tram) stop"],
+        ["die Straßenbahn", "the tram / streetcar"]
+      ],
+      sentences: [
+        ["Ich gehe heute einkaufen.", "I'm going shopping today."],
+        ["Wie viel kosten die Äpfel?", "How much are the apples?"],
+        ["Kann ich mit Karte zahlen?", "Can I pay by card?"],
+        ["Am Sonntag sind die Geschäfte geschlossen.", "On Sunday the shops are closed."],
+        ["Brauchen Sie eine Tüte?", "Do you need a bag?"],
+        ["Ich suche die Apotheke.", "I'm looking for the pharmacy."],
+        ["Wo ist die nächste Haltestelle?", "Where is the nearest stop?"],
+        ["Auf die Flasche gibt es Pfand.", "There's a deposit on the bottle."]
+      ]
+    },
+    {
+      id: "market", month: 5, icon: "📈", title: "Markt & Kosten", en: "Market intelligence, cost engineering & supplier development",
+      tip: `<p><b>Your role in German:</b> market intelligence = <i>Marktbeobachtung</i> or <i>Marktanalyse</i>, cost engineering = <i>Kostenanalyse / Kalkulation</i>, supplier development = <i>Lieferantenentwicklung</i>. Many teams also just use the English terms (<i>Market Intelligence, Cost Engineering, das Audit, der Trend</i>).</p>
+            <p><b>Talking about trends:</b> <i>steigen</i> (rise), <i>sinken</i> (fall), <i>stabil bleiben</i> (stay stable). Add <b>um</b> for the amount: <i>Der Preis ist <b>um</b> fünf Prozent gestiegen.</i></p>
+            <p><b>Comparing suppliers:</b> <i>günstiger als</i> (cheaper than), <i>besser als</i> (better than), <i>genauso gut wie</i> (just as good as).</p>`,
+      vocab: [
+        ["der Markt", "the market"],
+        ["die Marktanalyse", "the market analysis"],
+        ["die Marktbeobachtung", "market intelligence / monitoring"],
+        ["der Wettbewerber", "the competitor"],
+        ["der Rohstoff", "the raw material"],
+        ["der Rohstoffpreis", "the raw material price"],
+        ["die Kostenanalyse", "the cost analysis"],
+        ["die Kalkulation", "the cost calculation"],
+        ["die Lieferantenentwicklung", "supplier development"],
+        ["die Lieferantenbewertung", "the supplier evaluation"],
+        ["das Audit", "the audit"],
+        ["der Standort", "the location / site"],
+        ["die Kapazität", "the capacity"],
+        ["die Daten", "the data"],
+        ["das Prozent", "the percent"],
+        ["steigen", "to rise / go up"],
+        ["sinken", "to fall / go down"],
+        ["stabil", "stable"]
+      ],
+      sentences: [
+        ["Ich arbeite in der Lieferantenentwicklung.", "I work in supplier development."],
+        ["Ich mache Marktanalysen und Kostenanalysen.", "I do market analyses and cost analyses."],
+        ["Die Rohstoffpreise steigen.", "Raw material prices are rising."],
+        ["Der Wettbewerber ist günstiger.", "The competitor is cheaper."],
+        ["Wir besuchen den Lieferanten für ein Audit.", "We are visiting the supplier for an audit."],
+        ["Hat der Lieferant genug Kapazität?", "Does the supplier have enough capacity?"],
+        ["Die Kalkulation ist nicht realistisch.", "The cost calculation is not realistic."],
+        ["Die Daten zeigen einen klaren Trend.", "The data show a clear trend."],
+        ["Der Stahlpreis ist um fünf Prozent gesunken.", "The steel price has fallen by five percent."]
+      ]
+    },
+    {
+      id: "du", month: 6, icon: "🤙", title: "Wir duzen uns", en: "Talking to colleagues with du",
+      tip: `<p>Many teams, especially engineering and procurement teams, switch to <b>du</b> quickly. Here's how the forms map:</p>
+            <table class="gt"><tr><th>formal</th><th>informal</th><th>English</th></tr>
+            <tr><td>Sie haben</td><td>du ha<b>st</b></td><td>you have</td></tr>
+            <tr><td>Ihnen</td><td>dir</td><td>(to) you</td></tr>
+            <tr><td>Sie (object)</td><td>dich</td><td>you</td></tr>
+            <tr><td>Ihr / Ihre</td><td>dein / deine</td><td>your</td></tr>
+            <tr><td>Sie (group)</td><td>ihr / euch</td><td>you all</td></tr></table>
+            <p><b>Regional greetings around Stuttgart:</b> <i>Grüß Gott!</i> (hello), <i>Servus!</i> (hi/bye, casual), <i>Ade!</i> (bye, Swabian).</p>`,
+      vocab: [
+        ["dir", "(to) you (informal)"],
+        ["dich", "you (informal, object)"],
+        ["dein", "your (informal)"],
+        ["ihr", "you all (informal)"],
+        ["euch", "you all (object)"],
+        ["Na?", "Hey, how's it going? (casual)"],
+        ["Alles klar?", "All good?"],
+        ["Hast du kurz Zeit?", "Do you have a minute?"],
+        ["Klar!", "Sure! / Of course!"],
+        ["Bis gleich!", "See you in a bit!"],
+        ["Bis morgen!", "See you tomorrow!"],
+        ["Grüß Gott!", "Hello! (southern Germany)"],
+        ["Servus!", "Hi! / Bye! (casual, southern)"],
+        ["Ade!", "Bye! (Swabian)"]
+      ],
+      sentences: [
+        ["Hallo Craig, wie geht's dir?", "Hi Craig, how are you?"],
+        ["Hast du kurz Zeit?", "Do you have a minute?"],
+        ["Kannst du mir helfen?", "Can you help me?"],
+        ["Was machst du heute Abend?", "What are you doing tonight?"],
+        ["Kommst du mit in die Kantine?", "Are you coming to the cafeteria?"],
+        ["Danke dir!", "Thanks! (informal)"],
+        ["Habt ihr Zeit für ein Meeting?", "Do you all have time for a meeting?"],
+        ["Ich schicke dir die Datei.", "I'll send you the file."]
+      ]
+    },
+    {
+      id: "feel", month: 6, icon: "😊", title: "Wie geht's wirklich?", en: "Feelings & health",
+      tip: `<p><b>Mir ist kalt</b> ("to me it is cold") means "I'm cold." Never say <i>Ich bin kalt</i>, which means you're a cold-hearted person!</p>
+            <p><b>sich freuen auf</b> = look forward to: <i>Ich freue mich auf Juni!</i> <b>sich freuen über</b> = be happy about something that happened.</p>
+            <p>If you're sick, Germans say <i>Gute Besserung!</i> (get well soon). Sick days require a doctor's note (<i>Krankmeldung</i>) after a few days.</p>`,
+      vocab: [
+        ["müde", "tired"],
+        ["glücklich", "happy"],
+        ["traurig", "sad"],
+        ["gestresst", "stressed"],
+        ["nervös", "nervous"],
+        ["aufgeregt", "excited"],
+        ["krank", "sick"],
+        ["gesund", "healthy"],
+        ["Ich bin erkältet.", "I have a cold."],
+        ["die Kopfschmerzen", "the headache"],
+        ["der Arzt", "the doctor (male)"],
+        ["die Ärztin", "the doctor (female)"],
+        ["sich freuen", "to be happy / look forward"],
+        ["Gute Besserung!", "Get well soon!"],
+        ["Mir ist kalt.", "I'm cold."],
+        ["Mir ist warm.", "I'm warm."]
+      ],
+      sentences: [
+        ["Ich bin heute ein bisschen müde.", "I'm a little tired today."],
+        ["Ich freue mich auf das Wochenende.", "I'm looking forward to the weekend."],
+        ["Ich bin krank und bleibe zu Hause.", "I'm sick and staying home."],
+        ["Ich habe Kopfschmerzen.", "I have a headache."],
+        ["Gute Besserung, Craig!", "Get well soon, Craig!"],
+        ["Ich bin so aufgeregt!", "I'm so excited!"],
+        ["Mir ist kalt. Kannst du das Fenster zumachen?", "I'm cold. Can you close the window?"],
+        ["Ich freue mich, euch kennenzulernen!", "I'm happy to meet you all!"]
       ]
     }
   ],
@@ -670,18 +965,18 @@ window.DATA = {
       ]
     },
     {
-      id: "c7", unit: "u12", icon: "📊", title: "Im Team-Meeting", en: "Status update in a meeting",
-      partner: "Frau Klein", setting: "Your manager, Frau Klein, asks for an update in the weekly meeting.",
+      id: "c7", unit: "u12", icon: "📊", title: "Im Team-Meeting", en: "Status update for Craig (du)",
+      partner: "Craig", setting: "Your team lead, Craig, asks for an update in the weekly meeting. Your team uses du.",
       lines: [
-        ["Frau Klein", "Guten Morgen zusammen. Alex, wie ist der Status bei den Batterien?", "Good morning, everyone. Alex, what's the status on the batteries?"],
+        ["Craig", "Guten Morgen zusammen. Alex, wie ist der Status bei den Scheinwerfern?", "Good morning, everyone. Alex, what's the status on the headlights?"],
         ["you", "Es gibt leider eine Verzögerung von zwei Wochen.", "Unfortunately there is a two-week delay."],
-        ["Frau Klein", "Was ist das Problem?", "What is the problem?"],
+        ["Craig", "Was ist das Problem?", "What is the problem?"],
         ["you", "Der Lieferant hat nicht genug Material.", "The supplier doesn't have enough material."],
-        ["Frau Klein", "Was schlagen Sie vor?", "What do you suggest?"],
+        ["Craig", "Was schlägst du vor?", "What do you suggest?"],
         ["you", "Ich denke, wir brauchen einen zweiten Lieferanten.", "I think we need a second supplier."],
-        ["Frau Klein", "Gute Idee. Können Sie bis Freitag eine Liste machen?", "Good idea. Can you make a list by Friday?"],
+        ["Craig", "Gute Idee. Kannst du bis Freitag eine Liste machen?", "Good idea. Can you make a list by Friday?"],
         ["you", "Ja, das mache ich.", "Yes, I'll do that."],
-        ["Frau Klein", "Danke, Alex. Nächster Punkt!", "Thanks, Alex. Next item!"]
+        ["Craig", "Danke dir. Nächster Punkt!", "Thanks. Next item!"]
       ]
     },
     {
@@ -728,6 +1023,91 @@ window.DATA = {
         ["you", "Sehr gern! Ich bin Alex.", "I'd love to! I'm Alex."],
         ["Anna", "Prost, Alex! Auf gute Zusammenarbeit!", "Cheers, Alex! To working well together!"],
         ["you", "Prost, Anna!", "Cheers, Anna!"]
+      ]
+    },
+    {
+      id: "c11", unit: "food", icon: "🌭", title: "Am Wurststand", en: "Ordering at a sausage stand",
+      partner: "Verkäufer", setting: "Lunch at a sausage stand on Stuttgart's market square.",
+      lines: [
+        ["Verkäufer", "Hallo! Was darf's sein?", "Hi! What can I get you?"],
+        ["you", "Eine Currywurst, bitte.", "A currywurst, please."],
+        ["Verkäufer", "Mit Pommes oder mit Brötchen?", "With fries or with a roll?"],
+        ["you", "Mit Pommes, bitte.", "With fries, please."],
+        ["Verkäufer", "Scharf oder normal?", "Spicy or regular?"],
+        ["you", "Normal, bitte. Ich bin nicht so mutig!", "Regular, please. I'm not that brave!"],
+        ["Verkäufer", "Kein Problem. Noch etwas zu trinken?", "No problem. Anything to drink?"],
+        ["you", "Ja, ein Radler, bitte.", "Yes, a Radler, please."],
+        ["Verkäufer", "Das macht neun Euro zwanzig.", "That's nine euros twenty."],
+        ["you", "Hier sind zehn Euro. Stimmt so!", "Here's ten euros. Keep the change!"],
+        ["Verkäufer", "Danke schön! Guten Appetit!", "Thank you! Enjoy!"],
+        ["you", "Danke! Die Wurst sieht lecker aus.", "Thanks! The sausage looks delicious."]
+      ]
+    },
+    {
+      id: "c12", unit: "town", icon: "🥨", title: "Beim Bäcker", en: "Saturday morning at the bakery",
+      partner: "Verkäuferin", setting: "You stop by the local bakery on a Saturday morning.",
+      lines: [
+        ["Verkäuferin", "Guten Morgen! Was hätten Sie gern?", "Good morning! What would you like?"],
+        ["you", "Guten Morgen! Zwei Brezeln und ein Brötchen, bitte.", "Good morning! Two pretzels and a roll, please."],
+        ["Verkäuferin", "Sonst noch etwas?", "Anything else?"],
+        ["you", "Ja, ein Stück Kuchen. Was empfehlen Sie?", "Yes, a piece of cake. What do you recommend?"],
+        ["Verkäuferin", "Der Apfelkuchen ist heute ganz frisch.", "The apple cake is really fresh today."],
+        ["you", "Super, dann nehme ich den Apfelkuchen.", "Great, then I'll take the apple cake."],
+        ["Verkäuferin", "Brauchen Sie eine Tüte?", "Do you need a bag?"],
+        ["you", "Nein danke, ich habe eine Tasche dabei.", "No thanks, I have a bag with me."],
+        ["Verkäuferin", "Das macht sechs Euro vierzig.", "That comes to six euros forty."],
+        ["you", "Kann ich mit Karte zahlen?", "Can I pay by card?"],
+        ["Verkäuferin", "Ja, gerne. Schönen Tag noch!", "Yes, of course. Have a nice day!"],
+        ["you", "Danke, Ihnen auch!", "Thanks, you too!"]
+      ]
+    },
+    {
+      id: "c13", unit: "free", icon: "🥾", title: "Pläne fürs Wochenende", en: "Weekend plans with Anna (du)",
+      partner: "Anna", setting: "Your colleague Anna invites you on a weekend hike.",
+      lines: [
+        ["Anna", "Na, was machst du am Wochenende?", "So, what are you doing this weekend?"],
+        ["you", "Ich weiß noch nicht. Hast du eine Idee?", "I don't know yet. Do you have an idea?"],
+        ["Anna", "Wir gehen am Samstag wandern. Hast du Lust?", "We're going hiking on Saturday. Want to come?"],
+        ["you", "Ja, sehr gern! Wohin geht ihr?", "Yes, I'd love to! Where are you going?"],
+        ["Anna", "Auf die Schwäbische Alb. Das ist wunderschön.", "To the Swabian Jura. It's beautiful."],
+        ["you", "Super. Um wie viel Uhr fahren wir los?", "Great. What time do we leave?"],
+        ["Anna", "Um neun Uhr. Ich hole dich ab.", "At nine. I'll pick you up."],
+        ["you", "Perfekt! Soll ich etwas mitbringen?", "Perfect! Should I bring anything?"],
+        ["Anna", "Vielleicht ein paar Brezeln für die Pause.", "Maybe a few pretzels for the break."],
+        ["you", "Mache ich. Ich freue mich!", "Will do. I'm looking forward to it!"]
+      ]
+    },
+    {
+      id: "c14", unit: "market", icon: "🔍", title: "Lieferantenbesuch", en: "Supplier development visit",
+      partner: "Herr Hoffmann", setting: "You visit a bumper supplier's plant to check capacity and quality.",
+      lines: [
+        ["Herr Hoffmann", "Herzlich willkommen bei uns im Werk!", "A warm welcome to our plant!"],
+        ["you", "Vielen Dank für die Einladung, Herr Hoffmann.", "Thank you very much for the invitation, Mr. Hoffmann."],
+        ["Herr Hoffmann", "Möchten Sie zuerst die Produktion sehen?", "Would you like to see production first?"],
+        ["you", "Ja, gern. Wie hoch ist Ihre Kapazität im Moment?", "Yes, please. What is your capacity at the moment?"],
+        ["Herr Hoffmann", "Wir produzieren zweitausend Stoßfänger pro Tag.", "We produce two thousand bumpers per day."],
+        ["you", "Können Sie mehr produzieren, wenn wir mehr brauchen?", "Can you produce more if we need more?"],
+        ["Herr Hoffmann", "Ja, mit einer zweiten Schicht ist das möglich.", "Yes, with a second shift that's possible."],
+        ["you", "Sehr gut. Wie ist die Qualität im Moment?", "Very good. How is the quality at the moment?"],
+        ["Herr Hoffmann", "Die Fehlerquote ist unter einem Prozent.", "The defect rate is under one percent."],
+        ["you", "Prima. Dann sprechen wir gleich über die Kosten.", "Great. Then let's talk about costs next."]
+      ]
+    },
+    {
+      id: "c15", unit: "du", icon: "🤙", title: "Kurze Frage an Craig", en: "A quick question for Craig (du)",
+      partner: "Craig", setting: "You stop by Craig's desk with your market analysis.",
+      lines: [
+        ["Craig", "Hey Alex, na? Alles klar?", "Hey Alex, how's it going? All good?"],
+        ["you", "Hallo Craig! Ja, alles gut. Hast du kurz Zeit?", "Hi Craig! Yes, all good. Do you have a minute?"],
+        ["Craig", "Klar. Was gibt's?", "Sure. What's up?"],
+        ["you", "Ich habe die Marktanalyse für die Außenspiegel fertig.", "I've finished the market analysis for the side mirrors."],
+        ["Craig", "Super! Und was zeigen die Daten?", "Great! And what does the data show?"],
+        ["you", "Die Rohstoffpreise steigen. Der Lieferant will drei Prozent mehr.", "Raw material prices are rising. The supplier wants three percent more."],
+        ["Craig", "Hm. Gibt es Alternativen?", "Hm. Are there alternatives?"],
+        ["you", "Ja, ein Wettbewerber in Mexiko ist günstiger.", "Yes, a competitor in Mexico is cheaper."],
+        ["Craig", "Gut. Kannst du mir die Kostenanalyse schicken?", "Good. Can you send me the cost analysis?"],
+        ["you", "Klar, ich schicke dir die Datei heute noch.", "Sure, I'll send you the file today."],
+        ["Craig", "Danke dir! Gute Arbeit.", "Thanks! Good work."]
       ]
     }
   ],
@@ -802,16 +1182,87 @@ window.DATA = {
     }
   ],
 
+  /* ---------------- Fun: idioms, everyday slang, culture ----------------
+     sayings: [German, literal translation, real meaning] */
+  fun: {
+    sayings: [
+      ["Das ist mir Wurst.", "That's sausage to me.", "I don't care. / Whatever works for me."],
+      ["Alles hat ein Ende, nur die Wurst hat zwei.", "Everything has an end, only the sausage has two.", "All good things come to an end."],
+      ["Es geht um die Wurst.", "It's about the sausage.", "This is it. It's now or never."],
+      ["Du armes Würstchen!", "You poor little sausage!", "You poor thing! (playful sympathy)"],
+      ["die beleidigte Leberwurst spielen", "to play the offended liver sausage", "to sulk / be in a huff"],
+      ["Ich verstehe nur Bahnhof.", "I only understand 'train station'.", "It's all Greek to me."],
+      ["Ich drücke dir die Daumen!", "I'm pressing my thumbs for you!", "Fingers crossed for you!"],
+      ["Schwein haben", "to have pig", "to be lucky"],
+      ["Das ist nicht mein Bier.", "That's not my beer.", "Not my problem. / Not my business."],
+      ["Jetzt mal Butter bei die Fische!", "Now put butter with the fish!", "Let's get to the point! (great in negotiations)"],
+      ["Tomaten auf den Augen haben", "to have tomatoes on your eyes", "to miss something obvious"],
+      ["Ich glaub, mein Schwein pfeift!", "I think my pig is whistling!", "I can't believe it!"],
+      ["Da steppt der Bär.", "The bear is tap-dancing there.", "That's where the party is."],
+      ["ins Fettnäpfchen treten", "to step into the little grease pot", "to put your foot in your mouth"],
+      ["auf dem Holzweg sein", "to be on the wooden path", "to be on the wrong track"],
+      ["den Nagel auf den Kopf treffen", "to hit the nail on the head", "to be exactly right"],
+      ["Das ist ein Katzensprung.", "That's a cat's jump.", "It's very close by."],
+      ["Ich habe einen Kater.", "I have a tomcat.", "I have a hangover."],
+      ["Hals- und Beinbruch!", "Break your neck and leg!", "Good luck! (like 'break a leg')"],
+      ["Übung macht den Meister.", "Practice makes the master.", "Practice makes perfect."],
+      ["Ende gut, alles gut.", "End good, all good.", "All's well that ends well."],
+      ["Ordnung muss sein.", "There must be order.", "Rules are rules. (very German)"],
+      ["Wer rastet, der rostet.", "Whoever rests, rusts.", "Use it or lose it."],
+      ["Hand aufs Herz!", "Hand on heart!", "Honestly! / Be honest!"],
+      ["Ich bin fix und fertig.", "I'm fixed and finished.", "I'm completely exhausted."],
+      ["Was für ein Sauwetter!", "What pig weather!", "What awful weather!"],
+      ["Kein Schwein war da.", "Not a pig was there.", "Nobody was there."],
+      ["Lügen haben kurze Beine.", "Lies have short legs.", "Lies don't get you far."]
+    ],
+    expressions: [
+      ["Na?", "Hey, what's up? (one-word greeting)"],
+      ["Alles klar!", "Got it! / All good!"],
+      ["Genau!", "Exactly! (Germans say this constantly)"],
+      ["Ach so!", "Oh, I see!"],
+      ["Doch!", "Yes it is! (contradicting a negative)"],
+      ["Quatsch!", "Nonsense!"],
+      ["Mist!", "Darn! / Shoot!"],
+      ["Krass!", "Wow! / Crazy! (casual)"],
+      ["Echt?", "Really?"],
+      ["Na ja…", "Well… / Meh…"],
+      ["Keine Ahnung.", "No idea."],
+      ["Passt!", "Works for me! / Fine!"],
+      ["Stimmt so!", "Keep the change!"],
+      ["Mahlzeit!", "Enjoy your lunch! (lunchtime greeting)"],
+      ["Schönen Feierabend!", "Have a nice evening! (after work)"],
+      ["Prost!", "Cheers!"],
+      ["Gesundheit!", "Bless you! (after a sneeze)"],
+      ["Viel Erfolg!", "Good luck! / Much success!"]
+    ],
+    facts: [
+      "Germany has over 1,500 kinds of sausage. Stuttgart's favorite snack, though, is the Brezel.",
+      "Carl Benz built the first gasoline-powered automobile in 1886. Mercedes-Benz is headquartered in Stuttgart.",
+      "The Cannstatter Wasen in Stuttgart is Germany's second-biggest beer festival, after Oktoberfest.",
+      "Almost all shops close on Sundays. Sunday is a 'Ruhetag' (day of rest), so even mowing the lawn is frowned upon!",
+      "'Kaffee und Kuchen' (coffee and cake) around 3 PM is a cherished weekend ritual.",
+      "When toasting, look the other person in the eye. Legend says otherwise you get 7 years of bad luck!",
+      "'Feierabend' (end of the workday) is sacred. Many Germans don't answer work emails after hours.",
+      "Germans often answer the phone with just their last name: 'Müller.'",
+      "Bottle deposits ('Pfand') are 8–25 cents. Some people collect bottles to earn extra money.",
+      "Swabians (people around Stuttgart) are famous for being thrifty and for ending words with '-le': Häusle (little house), Spätzle.",
+      "On birthdays, the birthday person often brings cake to the office for everyone, not the other way around!",
+      "Germans take punctuality seriously. 'Pünktlich' usually means 5 minutes early.",
+      "The Autobahn has stretches with no speed limit, but there's a recommended speed of 130 km/h.",
+      "In German, all nouns are capitalized. That's why you see so many capital letters."
+    ]
+  },
+
   /* ---------------- Grammar & culture guide ---------------- */
   guide: [
     {
-      title: "How to use this site (5-month plan)",
+      title: "How to use this site (your road to June 21)",
       html: `<p>Aim for <b>20–30 minutes a day</b>. Doing a little every day beats long sessions now and then.</p>
       <ol><li><b>Review flashcards first</b> (5–10 min). Spaced repetition decides what's due.</li>
       <li><b>One new lesson</b> on the Learn path (8–10 min).</li>
       <li><b>Speak out loud</b> (5–10 min). Shadow a Speaking-lab drill or role-play a Conversation.</li></ol>
-      <p>Each unit takes about <b>1–1.5 weeks</b>, so 16 units fit in 5 months. That gets you to <b>solid A1 and well into A2</b> (beginner-intermediate) on the European scale. You'll be able to introduce yourself, handle small talk, follow simple meetings, and talk about your sourcing work in short sentences.</p>
-      <p><b>Boosters:</b> listen to the podcast "Slow German" or watch Deutsche Welle's free "Nicos Weg" A1/A2 videos, and change your phone language to German for a week.</p>`
+      <p>There are <b>24 units over about 6 months</b> (roughly one unit a week), from your first "Hallo" to talking with Craig about a market analysis in German. That gets you to <b>solid A1 and well into A2</b> (beginner-intermediate) on the European scale.</p>
+      <p><b>Boosters:</b> listen to the podcast "Slow German", watch Deutsche Welle's free "Nicos Weg" A1/A2 videos, and change your phone language to German for a week.</p>`
     },
     {
       title: "Pronunciation in 2 minutes",
