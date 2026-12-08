@@ -33,7 +33,7 @@ GitHub Pages is free for **public** repositories. Private repos need a paid plan
 
 1. Repo → **Settings** → **General** → scroll to **Danger Zone** → **Change visibility** → **Public**.
 2. Repo → **Settings** → **Pages** → **Source: Deploy from a branch** → **Branch: `main`**, folder **`/ (root)`** → **Save**.
-3. After about a minute it's live at **https://thursbyavery-bot.github.io/desktop-tutorial/**
+3. After about a minute it's live at **https://azthurz.github.io/deutsch-drive/**
 
 On your phone, open the link and tap **Share → Add to Home Screen**. It installs like an app, with Wurstl as the icon.
 
